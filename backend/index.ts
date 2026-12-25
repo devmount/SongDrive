@@ -12,12 +12,13 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const appInit = amber()
+	// Database config from env vars, falling back to local development defaults
 	.withConfig({
-		db_host: 'localhost',
-		db_password: 'root',
-		db_username: 'root',
-		db_name: 'songdrive',
-		db_port: 3306,
+		db_host: process.env.DB_HOST ?? 'localhost',
+		db_password: process.env.DB_PASSWORD ?? 'root',
+		db_username: process.env.DB_USER ?? 'root',
+		db_name: process.env.DB_NAME ?? 'songdrive',
+		db_port: Number(process.env.DB_PORT ?? 3306),
 	})
 	.withPath('/amber')
 	.withCollection<SongEntity>('songs', {
@@ -61,7 +62,12 @@ expressApp.get('/*splat', spaFallbackLimiter, (_req, res) => {
 	res.sendFile(path.join(__dirname, 'static', 'index.html'));
 });
 
-amberApp.addAdminIfNotExists('admin@songdrive.de', 'Admin', 'password', [UserRole.Editor]);
+amberApp.addAdminIfNotExists(
+	process.env.ADMIN_EMAIL ?? 'admin@songdrive.de',
+	'Admin',
+	process.env.ADMIN_PASSWORD ?? 'password',
+	[UserRole.Editor]
+);
 amberApp.addOrUpdateTenant('default', 'Default Tenant', {});
 
 amberApp.listen(3000, '0.0.0.0');
