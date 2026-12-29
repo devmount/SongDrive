@@ -42,6 +42,13 @@ export const setlistsAccessRights = (user: UserContext, doc: SetlistEntity | nul
 };
 
 /**
+ * The owner of a setlist can't be changed, otherwise public setlists could be taken over by other users
+ */
+export const setlistsValidator = (_user: UserContext, oldDoc: SetlistEntity | null, newDoc: SetlistEntity | null, action: CollectionAccessAction): boolean => {
+	return action !== 'update' || oldDoc?.createdBy === newDoc?.createdBy;
+};
+
+/**
  * The owner of a private setlist can share it with other users
  */
 export const setlistsAccessTagsFromDocument = (doc: SetlistEntity): string[] => {

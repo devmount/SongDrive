@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { setlistsAccessRights, setlistsAccessTagsFromDocument, setlistsAccessTagsFromUser } from '../access.js';
+import { setlistsAccessRights, setlistsAccessTagsFromDocument, setlistsAccessTagsFromUser, setlistsValidator } from '../access.js';
 import { SetlistEntity } from '../models.js';
 import { UserRole } from '../definitions.js';
 
@@ -83,6 +83,27 @@ describe('setlistsAccessRights', () => {
 			const doc = setlist({ createdBy: 'u2', isPublic: false });
 			expect(setlistsAccessRights({ userId: 'u1', roles: [UserRole.Editor] }, doc, 'update')).toBe(false);
 		});
+	});
+});
+
+describe('setlistsValidator', () => {
+	const user = { userId: 'u1', roles: [UserRole.Performer] };
+
+	it('allows updates that keep the owner', () => {
+		const doc = setlist({ createdBy: 'u2', isPublic: true });
+		expect(setlistsValidator(user, doc, { ...doc, title: 'New title' }, 'update')).toBe(true);
+	});
+
+	it('rejects updates that change or remove the owner', () => {
+		const doc = setlist({ createdBy: 'u2', isPublic: true });
+		expect(setlistsValidator(user, doc, { ...doc, createdBy: 'u1' }, 'update')).toBe(false);
+		expect(setlistsValidator(user, doc, null, 'update')).toBe(false);
+	});
+
+	it('allows creating and deleting setlists', () => {
+		const doc = setlist({ createdBy: 'u1' });
+		expect(setlistsValidator(user, null, doc, 'create')).toBe(true);
+		expect(setlistsValidator(user, doc, null, 'delete')).toBe(true);
 	});
 });
 
