@@ -55,6 +55,17 @@ expressApp.get('/version', (_req, res) => {
 	res.send(`Version: ${version}`);
 });
 
+// Return the email a password reset link belongs to, so the reset page can show it
+expressApp.get('/reset-password/email', async (req, res) => {
+	// Malformed tokens throw, treat them like invalid ones
+	const user = await amberApp.auth.validatePasswordResetToken(String(req.query.token ?? '')).catch(() => null);
+	if (!user) {
+		res.status(404).end();
+		return;
+	}
+	res.json({ email: user.email });
+});
+
 // Fallback to the SPA entry point for client-side routes (e.g. /profile) on hard reload.
 // Splat was chosen as conventional default name.
 const spaFallbackLimiter = rateLimit({
