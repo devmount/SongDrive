@@ -97,7 +97,7 @@ for batch in chunks(list(data['songs'])):
       'subtitle': data['songs'][id]['subtitle'],
       'tags': data['songs'][id]['tags'],
       'title': data['songs'][id]['title'],
-      'translations': data['songs'][id]['translations'],
+      'translations': [t[:36] for t in data['songs'][id]['translations']],
       'year': data['songs'][id]['year'],
       'youtube': data['songs'][id]['youtube'],
     }, ensure_ascii=False)

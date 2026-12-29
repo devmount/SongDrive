@@ -2,6 +2,7 @@ import { amber } from 'amberbase';
 import cookieParser from 'cookie-parser';
 import express from 'express';
 import rateLimit from 'express-rate-limit';
+import { readFileSync } from 'fs';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
 import { setlistsAccessRights, setlistsAccessTagsFromDocument, setlistsAccessTagsFromUser } from './access.js';
@@ -12,12 +13,13 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const appInit = amber()
+	// Database config from env vars, falling back to local development defaults
 	.withConfig({
-		db_host: 'localhost',
-		db_password: 'root',
-		db_username: 'root',
-		db_name: 'songdrive',
-		db_port: 3306,
+		db_host: process.env.DB_HOST ?? 'localhost',
+		db_password: process.env.DB_PASSWORD ?? 'root',
+		db_username: process.env.DB_USER ?? 'root',
+		db_name: process.env.DB_NAME ?? 'songdrive',
+		db_port: Number(process.env.DB_PORT ?? 3306),
 	})
 	.withPath('/amber')
 	.withCollection<SongEntity>('songs', {
@@ -40,13 +42,17 @@ const appInit = amber()
 	});
 
 const expressApp = express();
+// Use the client IP forwarded by the reverse proxy, so rate limits apply per client
+expressApp.set('trust proxy', 1);
 const amberApp = await appInit.create(expressApp);
 
 expressApp.use(cookieParser())
 expressApp.use(express.static(path.join(__dirname, 'static')));
 
+// Read the version from package.json, which is always located next to the dist directory
+const { version } = JSON.parse(readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
 expressApp.get('/version', (_req, res) => {
-	res.send(`Version: 1.2.3`);
+	res.send(`Version: ${version}`);
 });
 
 // Fallback to the SPA entry point for client-side routes (e.g. /profile) on hard reload.
@@ -61,7 +67,12 @@ expressApp.get('/*splat', spaFallbackLimiter, (_req, res) => {
 	res.sendFile(path.join(__dirname, 'static', 'index.html'));
 });
 
-amberApp.addAdminIfNotExists('admin@songdrive.de', 'Admin', 'password', [UserRole.Editor]);
+amberApp.addAdminIfNotExists(
+	process.env.ADMIN_EMAIL ?? 'admin@songdrive.de',
+	'Admin',
+	process.env.ADMIN_PASSWORD ?? 'password',
+	[UserRole.Editor]
+);
 amberApp.addOrUpdateTenant('default', 'Default Tenant', {});
 
 amberApp.listen(3000, '0.0.0.0');
