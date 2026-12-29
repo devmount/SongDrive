@@ -41,6 +41,8 @@ const appInit = amber()
 	});
 
 const expressApp = express();
+// Use the client IP forwarded by the reverse proxy, so rate limits apply per client
+expressApp.set('trust proxy', 1);
 const amberApp = await appInit.create(expressApp);
 
 expressApp.use(cookieParser())

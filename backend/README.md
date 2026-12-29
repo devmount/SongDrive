@@ -40,6 +40,8 @@ SongDrive runs as a single Node.js service that serves both the API and the fron
 - A process manager (e.g. systemd, supervisord or pm2) that runs `node dist/index.js` in the app directory, with the environment variables from above
 - A web server or reverse proxy that forwards requests to port 3000
 
+Before building, copy `frontend/.env.example` to `frontend/.env.local` and set `VITE_ADMIN_EMAIL` to the address users should contact for invitations and password resets. It is part of the built frontend and publicly visible.
+
 The repository contains a deploy script that builds everything locally and uploads it via SSH. In the repository root, copy `deploy.env.example` to `deploy.env`, adjust the values to your server and run:
 
 ```bash
