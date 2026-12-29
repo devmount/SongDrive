@@ -34,7 +34,7 @@ Always set a strong `ADMIN_PASSWORD` in production. The admin account is only cr
 
 SongDrive runs as a single Node.js service that serves both the API and the frontend. Your server needs:
 
-- Node.js 22 or newer and npm
+- Node.js 24 or newer and npm
 - A MariaDB database
 - SSH access with rsync available
 - A process manager (e.g. systemd, supervisord or pm2) that runs `node dist/index.js` in the app directory, with the environment variables from above
