@@ -2,6 +2,7 @@ import { amber } from 'amberbase';
 import cookieParser from 'cookie-parser';
 import express from 'express';
 import rateLimit from 'express-rate-limit';
+import { readFileSync } from 'fs';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
 import { setlistsAccessRights, setlistsAccessTagsFromDocument, setlistsAccessTagsFromUser } from './access.js';
@@ -48,8 +49,10 @@ const amberApp = await appInit.create(expressApp);
 expressApp.use(cookieParser())
 expressApp.use(express.static(path.join(__dirname, 'static')));
 
+// Read the version from package.json, which is always located next to the dist directory
+const { version } = JSON.parse(readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
 expressApp.get('/version', (_req, res) => {
-	res.send(`Version: 1.2.3`);
+	res.send(`Version: ${version}`);
 });
 
 // Fallback to the SPA entry point for client-side routes (e.g. /profile) on hard reload.
