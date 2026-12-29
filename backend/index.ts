@@ -44,6 +44,10 @@ const appInit = amber()
 const expressApp = express();
 // Use the client IP forwarded by the reverse proxy, so rate limits apply per client
 expressApp.set('trust proxy', 1);
+// Send reset links created in the Amberbase manager to SongDrive's own localized reset page
+expressApp.get('/amber/ui/resetpassword', (req, res) => {
+	res.redirect(`/reset-password?token=${encodeURIComponent(String(req.query.token ?? ''))}`);
+});
 const amberApp = await appInit.create(expressApp);
 
 expressApp.use(cookieParser())
