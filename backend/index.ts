@@ -9,6 +9,9 @@ import { setlistsAccessRights, setlistsAccessTagsFromDocument, setlistsAccessTag
 import { SetlistEntity, SongEntity } from './models.js';
 import { UserRole } from './definitions.js';
 
+// Amberbase doesn't catch errors in its async request handlers, so log them instead of letting them crash the server
+process.on('unhandledRejection', (error) => console.error('Unhandled rejection:', error));
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -44,6 +47,10 @@ const appInit = amber()
 const expressApp = express();
 // Use the client IP forwarded by the reverse proxy, so rate limits apply per client
 expressApp.set('trust proxy', 1);
+// Send reset links created in the Amberbase manager to SongDrive's own localized reset page
+expressApp.get('/amber/ui/resetpassword', (req, res) => {
+	res.redirect(`/reset-password?token=${encodeURIComponent(String(req.query.token ?? ''))}`);
+});
 const amberApp = await appInit.create(expressApp);
 
 expressApp.use(cookieParser())
@@ -55,15 +62,28 @@ expressApp.get('/version', (_req, res) => {
 	res.send(`Version: ${version}`);
 });
 
-// Fallback to the SPA entry point for client-side routes (e.g. /profile) on hard reload.
-// Splat was chosen as conventional default name.
-const spaFallbackLimiter = rateLimit({
+// Limit requests per client, shared by the routes below
+const limiter = rateLimit({
 	windowMs: 60 * 1000,
 	limit: 100,
 	standardHeaders: true,
 	legacyHeaders: false,
 });
-expressApp.get('/*splat', spaFallbackLimiter, (_req, res) => {
+
+// Return the email a password reset link belongs to, so the reset page can show it
+expressApp.get('/reset-password/email', limiter, async (req, res) => {
+	// Malformed tokens throw, treat them like invalid ones
+	const user = await amberApp.auth.validatePasswordResetToken(String(req.query.token ?? '')).catch(() => null);
+	if (!user) {
+		res.status(404).end();
+		return;
+	}
+	res.json({ email: user.email });
+});
+
+// Fallback to the SPA entry point for client-side routes (e.g. /profile) on hard reload.
+// Splat was chosen as conventional default name.
+expressApp.get('/*splat', limiter, (_req, res) => {
 	res.sendFile(path.join(__dirname, 'static', 'index.html'));
 });
 

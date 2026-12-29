@@ -4,8 +4,8 @@
 		<logo :featured="true" :show-version="false" />
 		<!-- reset panel -->
 		<panel-box class="max-w-xs w-full">
-			<!-- no token in the link at all -->
-			<template v-if="!token">
+			<!-- token is missing, invalid or expired -->
+			<template v-if="!token || invalidToken">
 				<div class="text-center text-rose-600">{{ t('text.resetLinkInvalid') }}</div>
 				<primary-button class="w-full mt-3" @click="backToLogin">
 					{{ t('button.signIn') }}
@@ -23,7 +23,7 @@
 			<!-- set new password form -->
 			<template v-else>
 				<div class="text-center">{{ t('text.setNewPassword') }}</div>
-				<div v-if="invalidToken" class="text-rose-600 text-center">{{ t('text.resetLinkInvalid') }}</div>
+				<div v-if="email" class="text-center font-bold wrap-break-word">{{ email }}</div>
 				<div class="flex flex-col gap-1">
 					<span class="flex justify-between">
 						<span>{{ t('field.newPassword') }}</span>
@@ -65,7 +65,7 @@
 <script setup lang="ts">
 import { injectStrict, clientKey } from '@/keys';
 import { notify } from '@kyvg/vue3-notification';
-import { reactive, ref } from 'vue';
+import { onMounted, reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import { randomString } from '@/utils.js';
@@ -103,6 +103,22 @@ const error = reactive({
 const busy = ref(false);
 const invalidToken = ref(false);
 const done = ref(false);
+
+// Show which account the link belongs to, or report an invalid link right away
+const email = ref('');
+onMounted(async () => {
+	if (!token) return;
+	try {
+		const response = await fetch(`/reset-password/email?token=${encodeURIComponent(token)}`);
+		if (response.ok) {
+			email.value = (await response.json()).email;
+		} else if (response.status === 404) {
+			invalidToken.value = true;
+		}
+	} catch {
+		// The address is only informative, the form works without it
+	}
+});
 
 // set new password using the reset token from the link
 const submit = async () => {
