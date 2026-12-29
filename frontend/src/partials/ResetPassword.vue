@@ -4,8 +4,8 @@
 		<logo :featured="true" :show-version="false" />
 		<!-- reset panel -->
 		<panel-box class="max-w-xs w-full">
-			<!-- no token in the link at all -->
-			<template v-if="!token">
+			<!-- token is missing, invalid or expired -->
+			<template v-if="!token || invalidToken">
 				<div class="text-center text-rose-600">{{ t('text.resetLinkInvalid') }}</div>
 				<primary-button class="w-full mt-3" @click="backToLogin">
 					{{ t('button.signIn') }}
@@ -24,7 +24,6 @@
 			<template v-else>
 				<div class="text-center">{{ t('text.setNewPassword') }}</div>
 				<div v-if="email" class="text-center font-bold wrap-break-word">{{ email }}</div>
-				<div v-if="invalidToken" class="text-rose-600 text-center">{{ t('text.resetLinkInvalid') }}</div>
 				<div class="flex flex-col gap-1">
 					<span class="flex justify-between">
 						<span>{{ t('field.newPassword') }}</span>
