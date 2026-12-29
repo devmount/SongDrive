@@ -5,7 +5,7 @@ import rateLimit from 'express-rate-limit';
 import { readFileSync } from 'fs';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
-import { setlistsAccessRights, setlistsAccessTagsFromDocument, setlistsAccessTagsFromUser } from './access.js';
+import { setlistsAccessRights, setlistsAccessTagsFromDocument, setlistsAccessTagsFromUser, setlistsValidator } from './access.js';
 import { SetlistEntity, SongEntity } from './models.js';
 import { UserRole } from './definitions.js';
 
@@ -36,6 +36,7 @@ const appInit = amber()
 		accessRights: setlistsAccessRights,
 		accessTagsFromDocument: setlistsAccessTagsFromDocument,
 		accessTagsFromUser: setlistsAccessTagsFromUser,
+		validator: setlistsValidator,
 	})
 	.withUi({
 		availableRoles: [UserRole.Editor, UserRole.Performer, UserRole.Reader],
@@ -95,4 +96,7 @@ amberApp.addAdminIfNotExists(
 );
 amberApp.addOrUpdateTenant('default', 'Default Tenant', {});
 
-amberApp.listen(3000, '0.0.0.0');
+// Log uncaught WebSocket errors in Amberbase too, but only once running, so that a failed start still ends the process
+amberApp.listen(3000, '0.0.0.0').once('listening', () => {
+	process.on('uncaughtException', (error) => console.error('Uncaught exception:', error));
+});
