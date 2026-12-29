@@ -517,14 +517,16 @@ const login = () => {
 };
 const logout = async () => {
 	await client.value?.loginManager.logout();
-	authenticated.value = false;
-	authFailed.value = false;
-	amberUser.value = null;
-	email.value = '';
-	password.value = '';
-
-	notify({ title: t('toast.signedOut'), text: t('toast.signedOutText'), type: 'primary' });
+	// Reload to clear all data of the user and to start a new login, the toast is shown afterwards
+	sessionStorage.setItem('signedOut', 'true');
+	window.location.reload();
 };
 
-onMounted(async () => await init());
+onMounted(async () => {
+	if (sessionStorage.getItem('signedOut')) {
+		sessionStorage.removeItem('signedOut');
+		notify({ title: t('toast.signedOut'), text: t('toast.signedOutText'), type: 'primary' });
+	}
+	await init();
+});
 </script>
