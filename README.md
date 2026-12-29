@@ -28,8 +28,6 @@ This is how the SongDrive Dashboard currently looks like.
 - Use Hotkeys for almost anything (hotkey cheatsheet included)
 - Analyze general, setlist and user specific stats
 - UI supports multiple languages (currently: EN, DE)
-- Users can [manage their own profile](https://github.com/devmount/SongDrive/blob/main/frontend/src/docs/docs.en.md#account) and change their password.
-- Many admin functions including export and Import of complete SongDrive data and managing users with [different roles](https://github.com/devmount/SongDrive/blob/main/frontend/src/docs/docs.en.md#user-roles)
 
 ## Code structure
 
