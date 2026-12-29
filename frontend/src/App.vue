@@ -465,7 +465,8 @@ const init = async () => {
 				existing.entity = doc.data;
 				existing.changeNumber = doc.change_number;
 			} else {
-				const song: Song = { id: doc.id, entity: doc.data, changeNumber: doc.change_number };
+				// Keep the reactive version, changes to the plain object wouldn't update the views
+				const song = reactive<Song>({ id: doc.id, entity: doc.data, changeNumber: doc.change_number });
 				songsById.set(doc.id, song);
 				documentsToAdd.push(song);
 			}
@@ -486,7 +487,8 @@ const init = async () => {
 				existing.entity = doc.data;
 				existing.changeNumber = doc.change_number;
 			} else {
-				const setlist: Setlist = { id: doc.id, entity: doc.data, changeNumber: doc.change_number };
+				// Keep the reactive version, changes to the plain object wouldn't update the views
+				const setlist = reactive<Setlist>({ id: doc.id, entity: doc.data, changeNumber: doc.change_number });
 				setlistsById.set(doc.id, setlist);
 				documentsToAdd.push(setlist);
 			}
