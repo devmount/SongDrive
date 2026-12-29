@@ -95,4 +95,7 @@ amberApp.addAdminIfNotExists(
 );
 amberApp.addOrUpdateTenant('default', 'Default Tenant', {});
 
-amberApp.listen(3000, '0.0.0.0');
+// Log uncaught WebSocket errors in Amberbase too, but only once running, so that a failed start still ends the process
+amberApp.listen(3000, '0.0.0.0').once('listening', () => {
+	process.on('uncaughtException', (error) => console.error('Uncaught exception:', error));
+});
