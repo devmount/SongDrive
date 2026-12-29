@@ -62,8 +62,16 @@ expressApp.get('/version', (_req, res) => {
 	res.send(`Version: ${version}`);
 });
 
+// Limit requests per client, shared by the routes below
+const limiter = rateLimit({
+	windowMs: 60 * 1000,
+	limit: 100,
+	standardHeaders: true,
+	legacyHeaders: false,
+});
+
 // Return the email a password reset link belongs to, so the reset page can show it
-expressApp.get('/reset-password/email', async (req, res) => {
+expressApp.get('/reset-password/email', limiter, async (req, res) => {
 	// Malformed tokens throw, treat them like invalid ones
 	const user = await amberApp.auth.validatePasswordResetToken(String(req.query.token ?? '')).catch(() => null);
 	if (!user) {
@@ -75,13 +83,7 @@ expressApp.get('/reset-password/email', async (req, res) => {
 
 // Fallback to the SPA entry point for client-side routes (e.g. /profile) on hard reload.
 // Splat was chosen as conventional default name.
-const spaFallbackLimiter = rateLimit({
-	windowMs: 60 * 1000,
-	limit: 100,
-	standardHeaders: true,
-	legacyHeaders: false,
-});
-expressApp.get('/*splat', spaFallbackLimiter, (_req, res) => {
+expressApp.get('/*splat', limiter, (_req, res) => {
 	res.sendFile(path.join(__dirname, 'static', 'index.html'));
 });
 
