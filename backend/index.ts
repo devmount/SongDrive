@@ -9,6 +9,9 @@ import { setlistsAccessRights, setlistsAccessTagsFromDocument, setlistsAccessTag
 import { SetlistEntity, SongEntity } from './models.js';
 import { UserRole } from './definitions.js';
 
+// Amberbase doesn't catch errors in its async request handlers, so log them instead of letting them crash the server
+process.on('unhandledRejection', (error) => console.error('Unhandled rejection:', error));
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
