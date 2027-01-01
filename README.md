@@ -9,9 +9,9 @@ A song management web application to store, sync and present songs and setlists,
 
 ## Preview
 
-This is what the SongDrive Dashboard looks like.
+This is what the SongDrive Dashboard looks like (also available [in German](./.github/screenshot_v4_de.png)).
 
-![20230725_songdrive_dashboard](https://github.com/devmount/SongDrive/assets/5441654/94df7e1a-3c65-460e-817d-24c1783e7685)
+![SongDrive v4 Dashboard](./.github/screenshot_v4_en.png)
 
 ## Features
 
