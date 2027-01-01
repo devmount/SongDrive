@@ -1,4 +1,4 @@
-# ![SongDrive Logo Title](https://github.com/devmount/SongDrive/assets/5441654/77b68e2d-a877-4855-bece-c067f2219e71)
+# ![SongDrive Logo Title](./.github/logo.png)
 
 [![Release](https://img.shields.io/github/v/tag/devmount/SongDrive.svg?label=release&color=88b544&style=flat-square)](https://github.com/devmount/SongDrive/releases)
 [![Last Updated](https://img.shields.io/github/last-commit/devmount/SongDrive?label=updated&color=88b544&style=flat-square)](https://github.com/devmount/SongDrive/commits/main)
@@ -9,32 +9,33 @@ A song management web application to store, sync and present songs and setlists,
 
 ## Preview
 
-This is how the SongDrive Dashboard currently looks like.
+This is what the SongDrive Dashboard looks like.
 
 ![20230725_songdrive_dashboard](https://github.com/devmount/SongDrive/assets/5441654/94df7e1a-3c65-460e-817d-24c1783e7685)
-
-*A demo page is coming soon™.*
 
 ## Features
 
 - Create and edit songtexts with chords using a [simple syntax](https://github.com/devmount/SongDrive/blob/main/frontend/src/docs/docs.en.md#song-syntax)
 - Show single songs with a lot of tools or in a viewport optimized fullscreen view
-- Maintain song translations and wwitch song languages with a single click
+- Maintain song translations and switch song languages with a single click
 - Live-search through songs and setlists or filter by tags and by key
 - Live-transpose song key or save transposed songs on setlists
-- Create setlists and rearrange songs with simple drag and drop
+- Create public or private setlists and rearrange songs with simple drag and drop
+- Add slides with custom text to setlists, e.g. for announcements or readings
 - Present setlists for on-stage performance with device synchronization
-- Export songssheets and setlists as plain text, PDF, SNG or Slack formatted
-- Use Hotkeys for almost anything (hotkey cheatsheet included)
+- Export songs and setlists as PDF, plain text or for SongBeamer, OpenLP and OpenLyrics
+- Copy setlists as plain text, Markdown or Slack formatted
+- Report the songs of a setlist to CCLI
+- Use hotkeys for almost anything (hotkey cheatsheet included)
 - Analyze general, setlist and user specific stats
 - UI supports multiple languages (currently: EN, DE)
 
 ## Code structure
 
-SongDrive is divided into frontend and backend. Both parts operate independent from each other. You can find documentation in the corresponding directory:
+SongDrive is divided into frontend and backend. The backend serves the API as well as the built frontend, and the frontend build uses type definitions from the built backend. So always build the backend first. You can find documentation in the corresponding directory:
 
+- [Backend docs](./backend/README.md) (setup, configuration and deployment)
 - [Frontend docs](./frontend/README.md)
-- [Backend docs](./backend/README.md)
 
 ## License
 

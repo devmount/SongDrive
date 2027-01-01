@@ -1,18 +1,19 @@
-# ![SongDrive Logo Title](https://github.com/devmount/SongDrive/assets/5441654/77b68e2d-a877-4855-bece-c067f2219e71) :: Backend
+# ![SongDrive Logo Title](../.github/logo.png) :: Backend
 
-This directory contains all backend functionality of SongDrive. It is build with [Amberbase](https://github.com/amberbase/amberbase).
+This directory contains all backend functionality of SongDrive. It is built with [Amberbase](https://github.com/amberbase/amberbase).
 
 ## Get started
 
-Make sure, MariaDB is installed.
+Make sure Node.js 24 or newer and pnpm are installed, and MariaDB is running with an empty database called "songdrive" (see [Configuration](#configuration) to use other settings).
 
 ```bash
 cd backend
+pnpm install
 pnpm run build
 pnpm run start
 ```
 
-Now, the backend UI can be accessed via <http://localhost:3000/amber/ui/login>.
+Now, the backend UI can be accessed via <http://localhost:3000/amber/ui/login>. To use SongDrive itself, build the frontend too, see the [frontend docs](../frontend/README.md).
 
 ## Configuration
 
