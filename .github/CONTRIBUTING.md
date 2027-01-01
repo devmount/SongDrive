@@ -4,12 +4,14 @@ First off, thanks for taking the time to contribute! You are awesome! 🎉👏�
 
 ## Table Of Contents
 
+- [Table Of Contents](#table-of-contents)
 - [How to contribute](#how-to-contribute)
   - [Reporting Bugs](#reporting-bugs)
   - [Suggesting Enhancements](#suggesting-enhancements)
   - [Pull Requests](#pull-requests)
-- [Adding Translations](#adding-translations)  
-- [Adding Achievements](#adding-achievements)
+    - [Git Commit Messages](#git-commit-messages)
+- [Adding Translations](#adding-translations)
+- [Improving the docs](#improving-the-docs)
 
 ## How to contribute
 
@@ -39,18 +41,18 @@ Simply fill in [the required template](PULL_REQUEST_TEMPLATE.md). Please do not 
   - 🔑 `:key:` when dealing with security
   - 🔁 `:repeat:` when updating dependencies or data
   - ✅ `:white_check_mark:` when a new release was built
-  - 👕 `:shirt:` when refactoring or removing linter warnings
+  - 🧹 `:shirt:` when refactoring, doing a clean up or removing linter warnings
   - ❌ `:x:` when removing code or files
 
 ## Adding Translations
 
-SongDrive has multi language support. You can add a new translation or improve an existing translation in the `src/locales/` directory. To add a new translation, simply copy the `en.json` file and use the two-letter code of the new language for the new file name (e.g. `fr.json` for French). Then translate the values of all keys and submit the file in a corresponding PR.
+SongDrive has multi language support. You can add a new translation or improve an existing translation in the `frontend/src/locales/` directory. To add a new translation, simply copy the `en.json` file and use the two-letter code of the new language for the new file name (e.g. `fr.json` for French). Then translate the values of all keys and submit the file in a corresponding PR.
 
-You can als add a new translation for the documentation in the `src/docs/` directory. To add a new translation, simply copy the `docs.en.md` file and use the two-letter code of the new language for the new file name (e.g. `docs.fr.md` for French). Then translate the content of that file and submit it in a corresponding PR.
+You can also add a new translation for the documentation in the `frontend/src/docs/` directory. To add a new translation, simply copy the `docs.en.md` file and use the two-letter code of the new language for the new file name (e.g. `docs.fr.md` for French). Then translate the content of that file and submit it in a corresponding PR.
 
 ## Improving the docs
 
-You can contribute to the docs by editing the [documentation Markdown files](https://github.com/devmount/SongDrive/tree/main/frontend/src/docs) und and create a corresponding PR. SongDrive is currently available in the following languages:
+You can contribute to the docs by editing the [documentation Markdown files](https://github.com/devmount/SongDrive/tree/main/frontend/src/docs) and create a corresponding PR. SongDrive is currently available in the following languages:
 
 - [English (`docs.en.md`)](https://github.com/devmount/SongDrive/edit/main/frontend/src/docs/docs.en.md)
 - [German (`docs.de.md`)](https://github.com/devmount/SongDrive/edit/main/frontend/src/docs/docs.de.md)
