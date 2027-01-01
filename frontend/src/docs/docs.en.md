@@ -47,7 +47,7 @@ SongDrive is Open Source software and totally meant to be self-hosted. If you li
 
 ## User roles
 
-SongDrive has a user role and rights administraion. The following roles are implemented:
+SongDrive has a user role and rights administration. The following roles are implemented:
 
 - **A**dministrator
 - **E**ditor
@@ -93,7 +93,7 @@ Clicking on a song opens a preview which shows lyrics, chords and a secondary me
 - *Edit*: Opens the edit dialog to update the song data.
 - *Clone*: Opens the new song dialog and prefills it with the current song data.
 - *Delete*: Deletes the current song. Currently this cannot be undone.
-- *Lannguage*: Shows buttons for all languages, where a translation of the current song exists. Each language is separate song, that can be assigned to each other in the edit dialog.
+- *Language*: Shows buttons for all languages, where a translation of the current song exists. Each language is separate song, that can be assigned to each other in the edit dialog.
 - *Chords*: Hide and show chords. If chords are shown, the song is set in a monospaced font to properly align chords and lyrics. If chords are hidden, the lyrics are shown in a larger sans-serif font. This option effects the presentation view and exports.
 - *Present*: Opens the song in presentation mode, which is viewport optimized. It maximizes the font size while still showing the whole song to prevent the need for scrolling while playing the song.
 - *Key*: Transpose the song up and down or reset to the original key
@@ -191,7 +191,7 @@ Clicking on a setlist opens a preview which shows the actual list of songs and a
 
 ### Account
 
-To protect the data in SongDrive, users have to authentificate themselves to access songs, setlists and more. New users are onboarded by an administrator, who sends an invitation link to register a user account. As soon as you're registered, you can use the *Sign In* form on the login page.
+To protect the data in SongDrive, users have to authenticate themselves to access songs, setlists and more. New users are onboarded by an administrator, who sends an invitation link to register a user account. As soon as you're registered, you can use the *Sign In* form on the login page.
 
 When signed in, you have access to you profile information. It can be found by clicking [on your name](/profile) in the main menu. Your name, role, email and profile picture are visible, as well as some numbers about how many setlists you created and how many songs you have performed (the sum of all songs on your setlists).
 
