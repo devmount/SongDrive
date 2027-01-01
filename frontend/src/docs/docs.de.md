@@ -64,10 +64,10 @@ Diese Rollen haben die folgenden Privilegien:
 |   | x | x | x | Dashboard, Song- und Setlistübersicht einsehen                        |
 |   | x | x | x | Songansicht (präsentieren, transponieren, exportieren)                |
 |   | x | x | x | Setlistansicht (präsentieren, kopieren, exportieren)                  |
-|   | x | x |   | Setlisten erstellen                                                   |
-|   | x | x |   | Eigene und öffentliche Setlisten bearbeiten (Songs, Tonarten, Folien) |
-|   | x | x |   | Eigene und öffentliche Setlisten synchronisieren                      |
-|   | x | x |   | Eigene Setlisten löschen                                              |
+|   | x | x | x | Private Setlisten erstellen                                           |
+|   | x | x |   | Öffentliche Setlisten erstellen                                       |
+|   | x | x | x | Eigene Setlisten bearbeiten, synchronisieren und löschen              |
+|   | x | x |   | Öffentliche Setlisten bearbeiten und synchronisieren                  |
 |   | x |   |   | Setlisten anderer Benutzer löschen                                    |
 |   | x |   |   | Songs erstellen, bearbeiten und löschen                               |
 | x |   |   |   | Benutzer verwalten (Einladungen, Rollen, Passwort-Links)              |
@@ -209,7 +209,7 @@ Songs und Folien können per Drag & Drop umsortiert und die Tonart jedes Songs d
 
 #### Sichtbarkeit
 
-Beim Erstellen oder Bearbeiten einer Setlist kann ihre Sichtbarkeit festgelegt werden. *Öffentliche* Setlisten sind für alle Benutzer sichtbar und können von allen Editoren und Performern bearbeitet werden. *Private* Setlisten sind nur für Dich sichtbar und werden mit einem Schloss gekennzeichnet.
+Beim Erstellen oder Bearbeiten einer Setlist kann ihre Sichtbarkeit festgelegt werden. *Öffentliche* Setlisten sind für alle Benutzer sichtbar und können von allen Editoren und Performern bearbeitet werden. *Private* Setlisten sind nur für Dich sichtbar und werden mit einem Schloss gekennzeichnet. Mit der Rolle *Beobachter* kannst du nur private Setlisten erstellen.
 
 #### Folien
 
@@ -236,7 +236,7 @@ Wenn du dein Passwort vergessen hast, kannst du über den Link auf der Login-Sei
 Wenn du angemeldet bist, hast du Zugriff auf deine Profilseite. Diese findest du, indem du im Hauptmenü [auf deinen Namen](/profile) klickst. Sie bietet Folgendes:
 
 - deinen Namen, deine Rolle und deine E-Mail-Adresse
-- die Anzahl der Setlisten, die du erstellt, und der Songs, die du gespielt hast (die Summe aller Songs deiner Setlisten), wenn du mindestens die Rolle *Performer* hast
+- die Anzahl der Setlisten, die du erstellt, und der Songs, die du gespielt hast (die Summe aller Songs deiner Setlisten)
 - *Ansicht*: Lege die Sprache und das Farbschema (automatisch, dunkel oder hell) von SongDrive fest. Diese Einstellungen werden nur im aktuellen Browser gespeichert.
 - *Passwort ändern*: Lege ein neues Passwort mit mindestens 8 Zeichen fest. Zur Bestätigung benötigst du dein aktuelles Passwort.
 

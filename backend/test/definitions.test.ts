@@ -30,13 +30,21 @@ describe('can', () => {
 	});
 
 	describe('createSetlists', () => {
-		it('allows editors and performers', () => {
+		it('allows editors, performers and readers', () => {
 			expect(can('createSetlists', [UserRole.Editor])).toBe(true);
 			expect(can('createSetlists', [UserRole.Performer])).toBe(true);
+			expect(can('createSetlists', [UserRole.Reader])).toBe(true);
+		});
+	});
+
+	describe('publishSetlists', () => {
+		it('allows editors and performers', () => {
+			expect(can('publishSetlists', [UserRole.Editor])).toBe(true);
+			expect(can('publishSetlists', [UserRole.Performer])).toBe(true);
 		});
 
 		it('rejects readers', () => {
-			expect(can('createSetlists', [UserRole.Reader])).toBe(false);
+			expect(can('publishSetlists', [UserRole.Reader])).toBe(false);
 		});
 	});
 

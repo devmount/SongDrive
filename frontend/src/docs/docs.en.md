@@ -64,10 +64,10 @@ These roles have the following privileges:
 |   | x | x | x | see dashboard, song list and setlist list          |
 |   | x | x | x | see single songs (present, transpose, export)      |
 |   | x | x | x | see single setlists (present, copy, export)        |
-|   | x | x |   | create setlists                                    |
-|   | x | x |   | edit own and public setlists (songs, keys, slides) |
-|   | x | x |   | synchronize own and public setlists                |
-|   | x | x |   | delete own setlists                                |
+|   | x | x | x | create private setlists                            |
+|   | x | x |   | create public setlists                             |
+|   | x | x | x | edit, synchronize and delete own setlists          |
+|   | x | x |   | edit and synchronize public setlists               |
 |   | x |   |   | delete setlists of other users                     |
 |   | x |   |   | create, edit and delete songs                      |
 | x |   |   |   | manage users (invitations, roles, password resets) |
@@ -209,7 +209,7 @@ Songs and slides can be rearranged with drag and drop and the key of each song c
 
 #### Visibility
 
-When creating or editing a setlist, you can choose its visibility. *Public* setlists are visible to all users and can be edited by all editors and performers. *Private* setlists are only visible to you and are marked with a lock.
+When creating or editing a setlist, you can choose its visibility. *Public* setlists are visible to all users and can be edited by all editors and performers. *Private* setlists are only visible to you and are marked with a lock. With the *reader* role, you can only create private setlists.
 
 #### Slides
 
@@ -236,7 +236,7 @@ If you forgot your password, use the link on the login page to ask an administra
 When signed in, you have access to your profile page. It can be found by clicking [on your name](/profile) in the main menu and provides the following:
 
 - your name, role and email address
-- the number of setlists you created and songs you have performed (the sum of all songs on your setlists), if you have at least the *performer* role
+- the number of setlists you created and songs you have performed (the sum of all songs on your setlists)
 - *Appearance*: Set the language and the color scheme (auto, dark or light) of SongDrive. These settings are saved in your current browser only.
 - *Change Password*: Set a new password with at least 8 characters. You need your current password to confirm.
 

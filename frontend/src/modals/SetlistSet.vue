@@ -27,7 +27,7 @@
 				<!-- visibility -->
 				<label class="flex grow lg:grow-0 flex-col gap-1">
 					<div>{{ t('field.visibility') }} <span class="text-rose-600">*</span></div>
-					<select v-model="setlist.isPublic" required>
+					<select v-model="setlist.isPublic" :disabled="!canPublish" required>
 						<option :value="true">{{ t('option.public') }}</option>
 						<option :value="false">{{ t('option.private') }}</option>
 					</select>
@@ -302,7 +302,7 @@ import { notify } from '@kyvg/vue3-notification';
 import { ref, reactive, computed, watch, type PropType } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
-import { SongLanguage, SongTag as SongTagEnum } from '@backend/definitions';
+import { can, SongLanguage, SongTag as SongTagEnum } from '@backend/definitions';
 import type { SetlistEntity, SetlistEntry, SetlistSlide, SetlistSong } from '@backend/models';
 import { VueDatePicker as Datepicker } from '@vuepic/vue-datepicker';
 import draggable from 'vuedraggable';
@@ -384,9 +384,14 @@ const resetErrors = () => {
 	}
 };
 
+// check if the current user is allowed to make setlists public
+const canPublish = computed(() => can('publishSetlists', user.value.roles));
+
 // build local editable setlist state from the initial (blank or existing) setlist
 const buildFormState = (initial: SetlistFormData): SetlistFormData => ({
 	...initial,
+	// new and duplicated setlists are always private for users who can't publish
+	isPublic: initial.isPublic && (props.existing || canPublish.value),
 	// only show undeleted songs, keep slides as-is
 	entries: initial.entries.filter(s => isSlide(s) || findSong(s.id)),
 });

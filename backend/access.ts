@@ -4,18 +4,12 @@ import { UserRole } from './definitions.js';
 
 /**
  * Access rights for the setlists collection.
- * Public setlists can be created by editors and performers.
- * Private setlists can be created by everyone.
+ * Setlists can be created by all roles, the validator below restricts readers to private ones.
  */
 export const setlistsAccessRights = (user: UserContext, doc: SetlistEntity | null, action: CollectionAccessAction): boolean => {
+	// Amberbase doesn't pass the new document on creation, so its content can only be checked by the validator.
 	if (action === 'create') {
-		if (user.roles.includes(UserRole.Editor) || user.roles.includes(UserRole.Performer)) {
-			return true;
-		}
-		if (user.roles.includes(UserRole.Reader)) {
-			return doc?.createdBy === user.userId && !doc?.isPublic;
-		}
-		return false;
+		return user.roles.includes(UserRole.Editor) || user.roles.includes(UserRole.Performer) || user.roles.includes(UserRole.Reader);
 	}
 	// Setlists can be subscribed to by all roles, but only public setlists can be read per default.
 	// This is done via access tags below.
@@ -42,10 +36,19 @@ export const setlistsAccessRights = (user: UserContext, doc: SetlistEntity | nul
 };
 
 /**
- * The owner of a setlist can't be changed, otherwise public setlists could be taken over by other users
+ * The owner of a setlist can't be changed, otherwise public setlists could be taken over by other users.
+ * Only editors and performers can create public setlists or make private ones public.
  */
-export const setlistsValidator = (_user: UserContext, oldDoc: SetlistEntity | null, newDoc: SetlistEntity | null, action: CollectionAccessAction): boolean => {
-	return action !== 'update' || oldDoc?.createdBy === newDoc?.createdBy;
+export const setlistsValidator = (user: UserContext, oldDoc: SetlistEntity | null, newDoc: SetlistEntity | null, action: CollectionAccessAction): boolean => {
+	const canPublish = user.roles.includes(UserRole.Editor) || user.roles.includes(UserRole.Performer);
+	if (action === 'create') {
+		return canPublish || (newDoc?.createdBy === user.userId && !newDoc?.isPublic);
+	}
+	if (action === 'update') {
+		const isPublished = !oldDoc?.isPublic && !!newDoc?.isPublic;
+		return oldDoc?.createdBy === newDoc?.createdBy && (canPublish || !isPublished);
+	}
+	return true;
 };
 
 /**

@@ -119,6 +119,9 @@ export const can = (action: string, roles: UserRole[], context?: CanContext): bo
   // All others are assigned as defined here
   switch (action) {
     case 'createSetlists':
+      // readers may only create private setlists, see publishSetlists
+      return [UserRole.Editor, UserRole.Performer, UserRole.Reader].includes(highestRole);
+    case 'publishSetlists':
       return [UserRole.Editor, UserRole.Performer].includes(highestRole);
     case 'updateSetlists':
       // owned by the current user, or public and editor/performer
