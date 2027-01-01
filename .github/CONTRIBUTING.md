@@ -41,7 +41,7 @@ Simply fill in [the required template](PULL_REQUEST_TEMPLATE.md). Please do not 
   - 🔑 `:key:` when dealing with security
   - 🔁 `:repeat:` when updating dependencies or data
   - ✅ `:white_check_mark:` when a new release was built
-  - 🧹 `:shirt:` when refactoring, doing a clean up or removing linter warnings
+  - 🧹 `:broom:` when refactoring, doing a clean up or removing linter warnings
   - ❌ `:x:` when removing code or files
 
 ## Adding Translations
