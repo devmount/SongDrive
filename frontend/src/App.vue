@@ -410,7 +410,8 @@ const user = computed<AppUser>(() => ({
 	id: amberUser.value?.user.id,
 	name: amberUser.value?.user.name ?? '',
 	email: amberUser.value?.user.email ?? '',
-	roles: (amberUser.value?.roles ?? []) as UserRole[],
+	// The admin role only covers user management, the backend ignores it for songs and setlists
+	roles: ((amberUser.value?.roles ?? []) as UserRole[]).filter(r => r !== UserRole.Admin),
 	photo: null, // TODO
 }));
 

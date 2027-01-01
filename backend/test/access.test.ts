@@ -18,22 +18,15 @@ const setlist = (overrides: Partial<SetlistEntity> = {}): SetlistEntity => ({
 
 describe('setlistsAccessRights', () => {
 	describe('create', () => {
-		it('allows editors and performers', () => {
+		// Amberbase always passes null as document on creation
+		it('allows every role', () => {
 			expect(setlistsAccessRights({ userId: 'u1', roles: [UserRole.Editor] }, null, 'create')).toBe(true);
 			expect(setlistsAccessRights({ userId: 'u1', roles: [UserRole.Performer] }, null, 'create')).toBe(true);
+			expect(setlistsAccessRights({ userId: 'u1', roles: [UserRole.Reader] }, null, 'create')).toBe(true);
 		});
 
-		it('allows readers to create their own private setlist', () => {
-			const doc = setlist({ createdBy: 'u1', isPublic: false });
-			expect(setlistsAccessRights({ userId: 'u1', roles: [UserRole.Reader] }, doc, 'create')).toBe(true);
-		});
-
-		it('rejects readers creating a public setlist, or one not owned by them', () => {
-			const publicDoc = setlist({ createdBy: 'u1', isPublic: true });
-			expect(setlistsAccessRights({ userId: 'u1', roles: [UserRole.Reader] }, publicDoc, 'create')).toBe(false);
-
-			const othersDoc = setlist({ createdBy: 'u2', isPublic: false });
-			expect(setlistsAccessRights({ userId: 'u1', roles: [UserRole.Reader] }, othersDoc, 'create')).toBe(false);
+		it('rejects users without a role', () => {
+			expect(setlistsAccessRights({ userId: 'u1', roles: [] }, null, 'create')).toBe(false);
 		});
 	});
 
@@ -98,6 +91,32 @@ describe('setlistsValidator', () => {
 		const doc = setlist({ createdBy: 'u2', isPublic: true });
 		expect(setlistsValidator(user, doc, { ...doc, createdBy: 'u1' }, 'update')).toBe(false);
 		expect(setlistsValidator(user, doc, null, 'update')).toBe(false);
+	});
+
+	it('allows editors and performers to make a private setlist public', () => {
+		const doc = setlist({ createdBy: 'u1', isPublic: false });
+		expect(setlistsValidator({ userId: 'u1', roles: [UserRole.Editor] }, doc, { ...doc, isPublic: true }, 'update')).toBe(true);
+		expect(setlistsValidator({ userId: 'u1', roles: [UserRole.Performer] }, doc, { ...doc, isPublic: true }, 'update')).toBe(true);
+	});
+
+	it('rejects readers making their private setlist public, but allows other updates', () => {
+		const reader = { userId: 'u1', roles: [UserRole.Reader] };
+		const doc = setlist({ createdBy: 'u1', isPublic: false });
+		expect(setlistsValidator(reader, doc, { ...doc, isPublic: true }, 'update')).toBe(false);
+		expect(setlistsValidator(reader, doc, { ...doc, title: 'New title' }, 'update')).toBe(true);
+	});
+
+	it('allows editors and performers to create public setlists', () => {
+		const doc = setlist({ createdBy: 'u1', isPublic: true });
+		expect(setlistsValidator({ userId: 'u1', roles: [UserRole.Editor] }, null, doc, 'create')).toBe(true);
+		expect(setlistsValidator({ userId: 'u1', roles: [UserRole.Performer] }, null, doc, 'create')).toBe(true);
+	});
+
+	it('allows readers to create their own private setlists only', () => {
+		const reader = { userId: 'u1', roles: [UserRole.Reader] };
+		expect(setlistsValidator(reader, null, setlist({ createdBy: 'u1', isPublic: false }), 'create')).toBe(true);
+		expect(setlistsValidator(reader, null, setlist({ createdBy: 'u1', isPublic: true }), 'create')).toBe(false);
+		expect(setlistsValidator(reader, null, setlist({ createdBy: 'u2', isPublic: false }), 'create')).toBe(false);
 	});
 
 	it('allows creating and deleting setlists', () => {

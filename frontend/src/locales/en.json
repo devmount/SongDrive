@@ -339,6 +339,8 @@
     "songOrderUpdated": "Song order updated",
     "songSavedText": "The song was successfully saved.",
     "songUpdated": "Song updated",
+    "syncActivated": "Sync activated",
+    "syncDeactivated": "Sync deactivated",
     "userUpdated": "User updated",
     "userUpdatedText": "Your data was successfully saved."
   },

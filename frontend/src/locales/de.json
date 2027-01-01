@@ -339,6 +339,8 @@
     "songOrderUpdated": "Songreihenfolge aktualisiert",
     "songSavedText": "Der Song wurde erfolgreich gespeichert.",
     "songUpdated": "Song aktualisiert",
+    "syncActivated": "Synchronisierung aktiviert",
+    "syncDeactivated": "Synchronisierung deaktiviert",
     "userUpdated": "Benutzer aktualisiert",
     "userUpdatedText": "Deine Daten wurden erfolgreich gespeichert."
   },
